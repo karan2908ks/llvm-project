@@ -44,16 +44,16 @@ class ConceptSpecializationExpr final : public Expr {
   friend class ASTStmtReader;
 
 private:
-  ConceptReference *ConceptRef;
+  ConceptReference *ConceptRef = nullptr;
 
   /// \brief The Implicit Concept Specialization Decl, which holds the template
   /// arguments for this specialization.
-  ImplicitConceptSpecializationDecl *SpecDecl;
+  ImplicitConceptSpecializationDecl *SpecDecl = nullptr;
 
   /// \brief Information about the satisfaction of the named concept with the
   /// given arguments. If this expression is value dependent, this is to be
   /// ignored.
-  ASTConstraintSatisfaction *Satisfaction;
+  ASTConstraintSatisfaction *Satisfaction = nullptr;
 
   ConceptSpecializationExpr(const ASTContext &C, ConceptReference *ConceptRef,
                             ImplicitConceptSpecializationDecl *SpecDecl,
